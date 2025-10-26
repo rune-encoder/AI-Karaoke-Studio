@@ -27,7 +27,7 @@ RUN curl -L https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.s
 
 ENV PATH=/opt/conda/bin:$PATH
 
-RUN conda create --name karaoke_env python=3.10 -y && conda init bash
+RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && conda create --name karaoke_env python=3.10 -y && conda init bash
 
 FROM base AS download
 
